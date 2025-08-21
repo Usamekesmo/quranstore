@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار القرآن الكريم</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شاشة البداية (Splash Screen) -->
+    <div id="splash-screen" class="screen active">
+        <img src="https://i.imgur.com/U8a1g9E.png" alt="شعار التطبيق" class="app-logo">
+        <h1>مرحباً بك في تطبيق اختبار القرآن الكريم</h1>
+        <p>جارٍ تحميل البيانات...</p>
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-screen" class="screen">
+        <h2>تسجيل الدخول</h2>
+        <p>الرجاء إدخال اسمك الثلاثي للبدء</p>
+        <input type="text" id="username-input" placeholder="الاسم الثلاثي">
+        <button id="login-button">دخول</button>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="main-screen" class="screen">
+        <div class="header">
+            <button id="profile-button">👤 الملف الشخصي</button>
+            <h2 id="welcome-message"></h2>
+            <button id="store-button">🛒 المتجر</button>
+        </div>
+        <div class="main-content">
+            <p id="user-stats"></p>
+            <button id="start-test-button">🚀 بدء اختبار جديد</button>
+        </div>
+    </div>
+
+    <!-- شاشة الاختبار -->
+    <div id="test-screen" class="screen">
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <h2 id="question-title"></h2>
+        <div id="question-container"></div>
+        <div id="answer-section">
+            <input type="text" id="answer-input" placeholder="اكتب إجابتك هنا...">
+        </div>
+        <div id="options-container"></div>
+        <button id="submit-answer-button">تأكيد الإجابة</button>
+        <button id="next-question-button" style="display: none;">السؤال التالي</button>
+    </div>
+
+    <!-- شاشة النتائج -->
+    <div id="results-screen" class="screen">
+        <h2>نتائج الاختبار</h2>
+        <p id="results-summary"></p>
+        <p id="results-xp"></p>
+        <p id="results-diamonds"></p>
+        <button id="back-to-main-button">العودة إلى الرئيسية</button>
+    </div>
+
+    <!-- شاشة المتجر -->
+    <div id="store-screen" class="screen">
+        <h2>المتجر</h2>
+        <p>رصيدك: <span id="store-diamonds-balance"></span> 💎</p>
+        <div id="store-items-container"></div>
+        <button id="close-store-button">العودة إلى الرئيسية</button>
+    </div>
+
+    <!-- شاشة الملف الشخصي -->
+    <div id="profile-screen" class="screen">
+        <h2>الملف الشخصي</h2>
+        <div class="profile-section">
+            <h3 id="profile-username"></h3>
+            <p id="profile-level-title"></p>
+            <p><strong>مجموع النقاط:</strong> <span id="profile-total-xp"></span> XP</p>
+            <p><strong>رصيد الألماس:</strong> <span id="profile-diamonds"></span> 💎</p>
+        </div>
+        <div class="profile-section">
+            <h3>إحصائيات الأداء</h3>
+            <p><strong>إجمالي الاختبارات:</strong> <span id="stats-tests-completed"></span></p>
+            <p><strong>نسبة الإجابات الصحيحة:</strong> <span id="stats-accuracy"></span>%</p>
+            <p><strong>إجمالي الإجابات الصحيحة:</strong> <span id="stats-correct-answers"></span></p>
+        </div>
+        <div class="profile-section">
+            <h3>المحتوى الذي تملكه</h3>
+            <div id="profile-owned-items"></div>
+        </div>
+        <div class="profile-section">
+            <h3>شجرة الحفظ</h3>
+            <div id="hifz-tree-container"></div>
+            <div id="hifz-legend">
+                <span class="legend-item"><span class="hifz-dot mastered"></span> مُتقَنة</span>
+                <span class="legend-item"><span class="hifz-dot in-progress"></span> قيد المراجعة</span>
+                <span class="legend-item"><span class="hifz-dot not-started"></span> لم تُختبر</span>
+            </div>
+        </div>
+        <button id="close-profile-button">العودة إلى الرئيسية</button>
+    </div>
+
+    <!-- مكون النافذة المنبثقة (Modal ) -->
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <p id="modal-message"></p>
+            <button id="modal-close-button">إغلاق</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
